@@ -70,7 +70,7 @@ public/         Static public assets
 | Phase | Scope |
 |---|---|
 | 01 | Project initialisation ✅ |
-| 02 | Global design system |
+| 02 | Global design system ✅ |
 | 03 | Header & desktop navigation |
 | 04 | Mobile navigation |
 | 05 | Hero section |
