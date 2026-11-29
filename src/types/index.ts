@@ -80,3 +80,25 @@ export interface NavItem {
   href: string
   hasMegaMenu?: boolean
 }
+
+export interface CapabilityItem {
+  id: string
+  label: string
+  description: string
+}
+
+export interface HeroContent {
+  eyebrow: string
+  heading: string
+  subheading: string
+  description: string
+  primaryCta: {
+    label: string
+    href: string
+  }
+  secondaryCta: {
+    label: string
+    href: string
+  }
+  capabilities: CapabilityItem[]
+}

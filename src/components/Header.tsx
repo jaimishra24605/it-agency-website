@@ -246,7 +246,7 @@ export default function Header() {
               <span
                 className={[
                   'block h-0.5 w-full rounded-full bg-current transition-all duration-200 origin-center',
-                  isMobileMenuOpen ? 'translate-y-[7px] rotate-45' : '',
+                  isMobileMenuOpen ? '	translate-y-1.75 rotate-45' : '',
                 ].join(' ')}
               />
               <span
@@ -258,7 +258,7 @@ export default function Header() {
               <span
                 className={[
                   'block h-0.5 w-full rounded-full bg-current transition-all duration-200 origin-center',
-                  isMobileMenuOpen ? '-translate-y-[7px] -rotate-45' : '',
+                  isMobileMenuOpen ? '-translate-y-1.75 -rotate-45' : '',
                 ].join(' ')}
               />
             </span>

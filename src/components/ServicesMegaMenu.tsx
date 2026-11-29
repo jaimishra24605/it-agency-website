@@ -52,7 +52,7 @@ export default function ServicesMegaMenu({
       onMouseLeave={onMouseLeave}
       className="absolute inset-x-0 top-full z-50 pt-3 animate-fade-in"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-2xl border border-brand-border bg-brand-surface/95 shadow-[0_24px_64px_rgba(0,0,0,0.65)] backdrop-blur-xl">
           <div className="grid grid-cols-12">
             {/* ── Left: 6 Services Grid ─────────────────────────── */}

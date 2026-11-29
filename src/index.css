@@ -205,6 +205,18 @@ button { font-family: inherit; cursor: pointer; }
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.6; }
 }
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
 
 .animate-fade-up {
   animation: fade-up 0.5s var(--ease-smooth, ease) both;
@@ -214,4 +226,16 @@ button { font-family: inherit; cursor: pointer; }
 }
 .animate-pulse-soft {
   animation: pulse-soft 2.5s ease-in-out infinite;
+}
+.animate-orbit-slow {
+  animation: orbit-spin 42s linear infinite;
+}
+.animate-orbit-medium {
+  animation: orbit-spin-reverse 28s linear infinite;
+}
+.animate-orbit-fast {
+  animation: orbit-spin 18s linear infinite;
+}
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
 }
