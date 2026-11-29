@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+ * Digivora — Global Styles
+ *
+ * Tailwind v4 is configured via CSS (@import "tailwindcss").
+ * Custom design tokens are declared here as CSS custom properties
+ * and referenced throughout the codebase.
+ *
+ * Full design system will be implemented in Phase 02.
+ */
+
+/* ─── Design Tokens ────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-bg-primary:   #080B15;
+  --color-bg-secondary: #111728;
+  --color-accent:       #D8FA82;
+  --color-accent-blue:  #7296FF;
+  --color-text:         #F7F8FC;
+  --color-muted:        #ADB8CF;
+  --color-border:       #263148;
+  --color-bg-light:     #F1F3F8;
+  --color-dark-text:    #101727;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Spacing scale base (used in layout math) */
+  --max-content: 1280px;
+}
+
+/* ─── Base Reset ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Focus Visible ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

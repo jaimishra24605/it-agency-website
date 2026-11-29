@@ -1,0 +1,76 @@
+/**
+ * Digivora — Shared TypeScript types
+ *
+ * Keep all shared domain types here.
+ * Page-specific types may live alongside their page component.
+ */
+
+export interface Service {
+  id: number
+  slug: string
+  title: string
+  excerpt: string
+  icon: string
+  category: ServiceCategory
+}
+
+export type ServiceCategory =
+  | 'website-development'
+  | 'digital-marketing'
+  | 'seo-services'
+  | 'ai-automation'
+  | 'graphic-design-branding'
+  | 'software-it-solutions'
+
+export interface Project {
+  id: number
+  slug: string
+  title: string
+  excerpt: string
+  coverImage: string
+  category: string
+  tags: string[]
+  isDemo: boolean
+}
+
+export interface BlogPost {
+  id: number
+  slug: string
+  title: string
+  excerpt: string
+  coverImage: string
+  publishedAt: string
+  author: string
+  category: string
+  readingTime: number
+}
+
+export interface Testimonial {
+  id: number
+  name: string
+  role: string
+  company: string
+  quote: string
+  rating: number
+  avatarUrl?: string
+}
+
+export interface FAQ {
+  id: number
+  question: string
+  answer: string
+  category?: string
+}
+
+export interface PricingPackage {
+  id: number
+  slug: string
+  name: string
+  price: string
+  billingCycle: 'monthly' | 'one-time' | 'custom'
+  description: string
+  features: string[]
+  isPopular: boolean
+  ctaLabel: string
+  ctaHref: string
+}
