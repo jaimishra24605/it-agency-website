@@ -102,3 +102,11 @@ export interface HeroContent {
   }
   capabilities: CapabilityItem[]
 }
+
+export interface ServicesSectionContent {
+  eyebrow: string
+  title: string
+  description: string
+  ctaLabel: string
+  ctaHref: string
+}

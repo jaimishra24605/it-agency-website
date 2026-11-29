@@ -4,7 +4,16 @@
  * Replace with WordPress REST API calls in Phase 16.
  */
 
-import type { Service } from '@/types'
+import type { Service, ServicesSectionContent } from '@/types'
+
+export const servicesSectionContent: ServicesSectionContent = {
+  eyebrow: '01 / WHAT WE DO',
+  title: 'Six disciplines. One connected vision.',
+  description:
+    'From strategy and design to engineering, AI automation, and growth — every discipline works together under one roof.',
+  ctaLabel: 'Explore all services',
+  ctaHref: '/services',
+}
 
 export const services: Service[] = [
   {
