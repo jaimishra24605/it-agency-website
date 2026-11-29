@@ -74,3 +74,9 @@ export interface PricingPackage {
   ctaLabel: string
   ctaHref: string
 }
+
+export interface NavItem {
+  label: string
+  href: string
+  hasMegaMenu?: boolean
+}

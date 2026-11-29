@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Header from '@/components/Header'
 
 interface RootLayoutProps {
   children: ReactNode
@@ -7,13 +8,12 @@ interface RootLayoutProps {
 /**
  * RootLayout — wraps every page.
  *
- * Header and Footer will be added in Phase 03 / Phase 10.
- * For now it simply renders the page content inside a flex column.
+ * Footer will be added in Phase 10.
  */
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <div className="flex min-h-svh flex-col">
-      {/* Header placeholder — Phase 03 */}
+      <Header />
       <main className="flex-1">{children}</main>
       {/* Footer placeholder — Phase 10 */}
     </div>
