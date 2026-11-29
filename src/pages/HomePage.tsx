@@ -22,7 +22,7 @@ export default function HomePage() {
           {/* Badge */}
           <span className="inline-flex items-center gap-2 rounded-pill border border-brand-border bg-brand-surface px-4 py-1.5 text-sm text-brand-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-accent animate-pulse-soft" />
-            Phase 03 Complete — Header & Desktop Navigation
+            Phase 04 Complete — Responsive Mobile Navigation
           </span>
 
           {/* Wordmark */}

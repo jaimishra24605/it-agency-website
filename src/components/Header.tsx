@@ -2,6 +2,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Container from '@/components/Container'
+import MobileMenu from '@/components/MobileMenu'
 import ServicesMegaMenu from '@/components/ServicesMegaMenu'
 import { headerCta, primaryNavItems } from '@/data/navigation'
 import { brand } from '@/lib/brand'
@@ -17,10 +18,13 @@ export default function Header() {
   const { pathname } = useLocation()
   const [isScrolled, setIsScrolled] = useState(false)
   const [openPath, setOpenPath] = useState<string | null>(null)
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null)
   const isMegaMenuOpen = openPath === pathname
+  const isMobileMenuOpen = mobileOpenPath === pathname
 
   const headerRef = useRef<HTMLElement>(null)
   const servicesTriggerRef = useRef<HTMLButtonElement>(null)
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null)
   const closeTimerRef = useRef<number | null>(null)
 
   const clearCloseTimer = useCallback(() => {
@@ -46,6 +50,27 @@ export default function Header() {
     clearCloseTimer()
     setOpenPath(null)
   }, [clearCloseTimer])
+
+  const toggleMobileMenu = useCallback(() => {
+    setMobileOpenPath((prev) => (prev === pathname ? null : pathname))
+  }, [pathname])
+
+  const closeMobileMenu = useCallback(() => {
+    setMobileOpenPath(null)
+  }, [])
+
+  // Close mobile drawer if viewport expands to desktop
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const mediaQuery = window.matchMedia('(min-width: 1024px)')
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileOpenPath(null)
+      }
+    }
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [isMobileMenuOpen])
 
   // Track scroll state for subtle backdrop elevation
   useEffect(() => {
@@ -203,7 +228,41 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Mobile navigation trigger — Phase 04 */}
+          {/* ── Mobile Navigation Trigger ────────────────────── */}
+          <button
+            ref={mobileTriggerRef}
+            type="button"
+            onClick={toggleMobileMenu}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation-panel"
+            aria-label={
+              isMobileMenuOpen
+                ? 'Close navigation menu'
+                : 'Open navigation menu'
+            }
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-border bg-brand-surface/70 text-brand-text transition-colors duration-150 hover:border-brand-accent/40 lg:hidden"
+          >
+            <span className="relative flex h-4 w-5 flex-col justify-between">
+              <span
+                className={[
+                  'block h-0.5 w-full rounded-full bg-current transition-all duration-200 origin-center',
+                  isMobileMenuOpen ? 'translate-y-[7px] rotate-45' : '',
+                ].join(' ')}
+              />
+              <span
+                className={[
+                  'block h-0.5 w-full rounded-full bg-current transition-opacity duration-150',
+                  isMobileMenuOpen ? 'opacity-0' : 'opacity-100',
+                ].join(' ')}
+              />
+              <span
+                className={[
+                  'block h-0.5 w-full rounded-full bg-current transition-all duration-200 origin-center',
+                  isMobileMenuOpen ? '-translate-y-[7px] -rotate-45' : '',
+                ].join(' ')}
+              />
+            </span>
+          </button>
         </div>
       </Container>
 
@@ -213,6 +272,13 @@ export default function Header() {
         onClose={closeMegaMenu}
         onMouseEnter={openMegaMenu}
         onMouseLeave={scheduleCloseMegaMenu}
+      />
+
+      {/* ── Mobile Navigation Drawer ──────────────────────────── */}
+      <MobileMenu
+        isOpen={isMobileMenuOpen}
+        onClose={closeMobileMenu}
+        triggerRef={mobileTriggerRef}
       />
     </header>
   )
