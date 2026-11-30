@@ -8,7 +8,7 @@ import type { NavItem } from '@/types'
 
 export const primaryNavItems: NavItem[] = [
   { label: 'Services', href: '/services', hasMegaMenu: true },
-  { label: 'Portfolio', href: '/portfolio' },
+  // Portfolio link hidden until genuine client projects are available
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },

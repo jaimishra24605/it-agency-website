@@ -110,3 +110,45 @@ export interface ServicesSectionContent {
   ctaLabel: string
   ctaHref: string
 }
+
+export interface PortfolioSectionContent {
+  eyebrow: string
+  title: string
+  description: string
+  ctaLabel: string
+  ctaHref: string
+}
+
+export interface AboutPillar {
+  id: string
+  title: string
+  description: string
+  icon: 'Compass' | 'Code2' | 'ShieldCheck' | 'MessageSquare'
+}
+
+export interface AboutSectionContent {
+  eyebrow: string
+  title: string
+  lead: string
+  description: string
+  pillars: AboutPillar[]
+  ctaLabel: string
+  ctaHref: string
+}
+
+export interface ProcessStep {
+  id: number
+  step: string
+  title: string
+  description: string
+  icon: 'Search' | 'Layers' | 'Code2' | 'Rocket'
+}
+
+export interface ProcessSectionContent {
+  eyebrow: string
+  title: string
+  description: string
+  steps: ProcessStep[]
+  ctaLabel: string
+  ctaHref: string
+}
