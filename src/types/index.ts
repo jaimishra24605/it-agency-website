@@ -152,3 +152,26 @@ export interface ProcessSectionContent {
   ctaLabel: string
   ctaHref: string
 }
+
+export interface PricingSectionContent {
+  eyebrow: string
+  title: string
+  description: string
+  note: string
+}
+
+export interface TrustPillar {
+  id: string
+  title: string
+  description: string
+  icon: 'FileText' | 'GitCommitHorizontal' | 'KeyRound' | 'LifeBuoy'
+}
+
+export interface TrustSectionContent {
+  eyebrow: string
+  title: string
+  description: string
+  pillars: TrustPillar[]
+  ctaLabel: string
+  ctaHref: string
+}
