@@ -1,3 +1,5 @@
+import type { Ref } from 'react'
+
 interface SectionHeadingProps {
   /** Small label above the main title (e.g. "Our Services") */
   eyebrow?: string
@@ -18,6 +20,7 @@ interface SectionHeadingProps {
    * @default 'h2'
    */
   as?: 'h1' | 'h2' | 'h3'
+  headingRef?: Ref<HTMLHeadingElement>
   className?: string
 }
 
@@ -60,6 +63,7 @@ export default function SectionHeading({
   align = 'left',
   tone = 'dark',
   as: Heading = 'h2',
+  headingRef,
   className = '',
 }: SectionHeadingProps) {
   const styles = toneMap[tone]
@@ -81,7 +85,11 @@ export default function SectionHeading({
         </span>
       )}
 
-      <Heading className={`text-display-md font-bold tracking-tight md:text-display-lg ${styles.title}`}>
+      <Heading
+        ref={headingRef}
+        tabIndex={headingRef ? -1 : undefined}
+        className={`text-display-md font-bold tracking-tight md:text-display-lg ${styles.title}`}
+      >
         {title}
       </Heading>
 

@@ -5,6 +5,7 @@
  * Replace with WordPress REST API calls in Phase 16.
  */
 
+import { services } from '@/data/services'
 import { brand } from '@/lib/brand'
 import type { FooterContent } from '@/types'
 
@@ -12,16 +13,10 @@ export const footerContent: FooterContent = {
   columns: [
     {
       title: 'Services',
-      links: [
-        { label: 'Website Development', href: '/services/website-development' },
-        { label: 'Digital Marketing', href: '/services/digital-marketing' },
-        { label: 'SEO Services', href: '/services/seo-services' },
-        { label: 'AI & Automation', href: '/services/ai-automation' },
-        {
-          label: 'Software & IT Solutions',
-          href: '/services/software-it-solutions',
-        },
-      ],
+      links: services.map(({ title, slug }) => ({
+        label: title,
+        href: `/services/${slug}`,
+      })),
     },
     {
       title: 'Company',

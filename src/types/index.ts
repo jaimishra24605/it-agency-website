@@ -14,6 +14,18 @@ export interface Service {
   category: ServiceCategory
 }
 
+export interface ServiceDetails {
+  overview: string
+  deliverables: string[]
+  benefits: string[]
+  process: Pick<ProcessStep, 'title' | 'description'>[]
+  faqs: FAQ[]
+}
+
+export interface DetailedService extends Service {
+  details: ServiceDetails
+}
+
 export type ServiceCategory =
   | 'website-development'
   | 'digital-marketing'

@@ -1,5 +1,8 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
 
+import { Link } from 'react-router-dom'
+import type { LinkProps } from 'react-router-dom'
+
 type ButtonVariant = 'primary' | 'secondary' | 'outline'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
@@ -12,12 +15,14 @@ interface BaseProps {
 }
 
 type ButtonAsButton = BaseProps &
-  ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined }
+  ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined; to?: undefined }
 
 type ButtonAsAnchor = BaseProps &
-  AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+  AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; to?: undefined }
 
-type ButtonProps = ButtonAsButton | ButtonAsAnchor
+type ButtonAsLink = BaseProps & LinkProps & { href?: undefined }
+
+type ButtonProps = ButtonAsButton | ButtonAsAnchor | ButtonAsLink
 
 /** Shared style maps */
 const variantStyles: Record<ButtonVariant, string> = {
@@ -94,6 +99,15 @@ export default function Button(props: ButtonProps) {
   } = props
 
   const cn = buildClassName(variant, size, fullWidth, className)
+
+  if ('to' in rest && rest.to !== undefined) {
+    const { to, ...linkRest } = rest
+    return (
+      <Link to={to} className={cn} {...linkRest}>
+        {children}
+      </Link>
+    )
+  }
 
   if ('href' in rest && rest.href !== undefined) {
     const { href, ...anchorRest } = rest as ButtonAsAnchor & { href: string }
