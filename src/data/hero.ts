@@ -14,7 +14,7 @@ export const heroContent: HeroContent = {
     'We turn complex ideas into powerful websites, digital experiences and intelligent business solutions.',
   primaryCta: {
     label: 'Start your project',
-    href: '/contact',
+    href: '/quotation',
   },
   secondaryCta: {
     label: 'Explore services',

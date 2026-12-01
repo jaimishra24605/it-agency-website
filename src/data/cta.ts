@@ -10,5 +10,5 @@ export const ctaSectionContent: CTASectionContent = {
   heading: 'Have something ambitious in mind?',
   description: 'Let’s talk about your next project.',
   buttonLabel: 'Get a quote',
-  buttonHref: '/contact',
+  buttonHref: '/quotation',
 }

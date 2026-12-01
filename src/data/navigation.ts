@@ -17,5 +17,5 @@ export const primaryNavItems: NavItem[] = [
 
 export const headerCta = {
   label: 'Get a Quote',
-  href: '/contact',
+  href: '/quotation',
 } as const

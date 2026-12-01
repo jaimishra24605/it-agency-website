@@ -41,7 +41,7 @@ export const pricingPackages: PricingPackage[] = [
     ],
     isPopular: false,
     ctaLabel: 'Request a Quote',
-    ctaHref: '/contact?package=website-solutions',
+    ctaHref: '/quotation?package=website-solutions',
   },
   {
     id: 2,
@@ -60,7 +60,7 @@ export const pricingPackages: PricingPackage[] = [
     ],
     isPopular: false,
     ctaLabel: 'Request a Quote',
-    ctaHref: '/contact?package=business-ecommerce-solutions',
+    ctaHref: '/quotation?package=business-ecommerce-solutions',
   },
   {
     id: 3,
@@ -79,6 +79,6 @@ export const pricingPackages: PricingPackage[] = [
     ],
     isPopular: false,
     ctaLabel: 'Request a Quote',
-    ctaHref: '/contact?package=custom-software-digital-solutions',
+    ctaHref: '/quotation?package=custom-software-digital-solutions',
   },
 ]

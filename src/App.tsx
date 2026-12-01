@@ -3,6 +3,7 @@ import RootLayout from '@/layouts/RootLayout'
 import AboutPage from '@/pages/AboutPage'
 import BlogArticlePage from '@/pages/BlogArticlePage'
 import BlogPage from '@/pages/BlogPage'
+import InquiryPage from '@/pages/InquiryPage'
 import HomePage from '@/pages/HomePage'
 import PricingPage from '@/pages/PricingPage'
 import ServiceDetailPage from '@/pages/ServiceDetailPage'
@@ -26,6 +27,9 @@ export default function App() {
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogArticlePage />} />
+          <Route path="/contact" element={<InquiryPage kind="contact" />} />
+          <Route path="/quotation" element={<InquiryPage kind="quotation" />} />
+          <Route path="/consultation" element={<InquiryPage kind="consultation" />} />
           {/* Additional routes — added in later phases */}
         </Routes>
       </RootLayout>

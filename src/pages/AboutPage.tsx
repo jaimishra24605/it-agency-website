@@ -36,7 +36,7 @@ export default function AboutPage() {
           ))}
         </ol>
         <div className="studio-close"><p>{trustSectionContent.description}</p>
-          <Button href={`mailto:${brand.email}`}>Discuss your project</Button>
+          <Button to="/contact">Discuss your project</Button>
         </div>
       </Section>
     </div>

@@ -42,5 +42,5 @@ export const trustSectionContent: TrustSectionContent = {
     },
   ],
   ctaLabel: 'Request a custom quote',
-  ctaHref: '/contact',
+  ctaHref: '/quotation',
 }

@@ -31,7 +31,7 @@ export const footerContent: FooterContent = {
       title: 'Connect',
       links: [
         { label: brand.email, href: `mailto:${brand.email}`, external: true },
-        { label: 'Get a quote', href: '/contact' },
+        { label: 'Get a quote', href: '/quotation' },
         { label: 'LinkedIn', href: brand.social.linkedin, external: true },
         { label: 'GitHub', href: brand.social.github, external: true },
       ],

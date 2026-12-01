@@ -5,7 +5,6 @@ import Section from '@/components/Section'
 import StudioArtwork from '@/components/StudioArtwork'
 import { pricingPackages, pricingPageContent } from '@/data/pricing'
 import { trustSectionContent } from '@/data/trust'
-import { brand } from '@/lib/brand'
 
 export default function PricingPage() {
   return (
@@ -31,7 +30,7 @@ export default function PricingPage() {
         </div>
         <div className="studio-close">
           <div><h2>Scope and payment terms</h2><p>{pricingPageContent.note}</p></div>
-          <a className="scope-link" href={`mailto:${brand.email}`}>Discuss your quote <ArrowUpRight size={17} /></a>
+          <Link className="scope-link" to="/quotation">Discuss your quote <ArrowUpRight size={17} /></Link>
         </div>
         <div className="terms-list">{trustSectionContent.pillars.map((pillar) => (
           <details key={pillar.id}><summary>{pillar.title}</summary><p>{pillar.description}</p></details>

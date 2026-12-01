@@ -126,11 +126,11 @@ export default function ServicesMegaMenu({
 
               <div className="mt-6 flex flex-col gap-2.5">
                 <Link
-                  to="/contact"
+                  to="/consultation"
                   onClick={onClose}
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-accent px-4 text-sm font-semibold text-brand-dark shadow-[0_0_20px_color-mix(in_srgb,#D8FA82_20%,transparent)] transition-all duration-150 hover:brightness-105"
                 >
-                  Book a Free Consultation
+                  Request a consultation
                   <ArrowRight size={15} />
                 </Link>
                 <Link
