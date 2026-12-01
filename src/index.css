@@ -129,18 +129,34 @@ body {
 }
 
 /* ─── Typography Base ───────────────────────────────────────── */
-h1, h2, h3, h4, h5, h6 {
-  margin: 0;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--color-text);
-}
+/* ─── Typography Base ────────────────────── */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-text);
+  }
 
-p { margin: 0; }
-a { color: inherit; text-decoration: none; }
-img, svg { display: block; }
-button { font-family: inherit; cursor: pointer; }
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img, svg {
+    display: block;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+}
 
 /* ─── Focus Visible ─────────────────────────────────────────── */
 :focus-visible {

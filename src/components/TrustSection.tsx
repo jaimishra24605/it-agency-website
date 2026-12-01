@@ -67,7 +67,7 @@ export default function TrustSection({ content }: TrustSectionProps) {
                 <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
               </span>
 
-              <h3 className="mt-5 text-lg font-bold tracking-tight text-brand-dark">
+              <h3 className="mt-5 text-lg font-bold tracking-tight text-brand-dark!">
                 {pillar.title}
               </h3>
 

@@ -22,11 +22,11 @@ export default function HeroSection({ content }: HeroSectionProps) {
       {/* ── Ambient Background Lighting ───────────────────────── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-brand-blue/10 blur-[140px]"
+        className="pointer-events-none absolute -top-40 right-0 h-130 w-130 rounded-full bg-brand-blue/10 blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 h-[420px] w-[420px] rounded-full bg-brand-accent/5 blur-[130px]"
+        className="pointer-events-none absolute -bottom-32 -left-24 h-105 w-105 rounded-full bg-brand-accent/5 blur-[130px]"
       />
 
       <Container className="relative z-10">
@@ -51,7 +51,7 @@ export default function HeroSection({ content }: HeroSectionProps) {
             {/* Blue Subheading */}
             <p
               style={{ animationDelay: '130ms' }}
-              className="animate-fade-up mt-3 text-2xl font-bold tracking-tight text-brand-blue sm:text-3xl lg:text-[2.25rem]"
+              className="animate-fade-up mt-3 text-2xl font-bold tracking-tight text-brand-blue sm:text-3xl lg:text-4xl"
             >
               {content.subheading}
             </p>

@@ -35,11 +35,11 @@ const toneMap = {
     description: 'text-brand-muted',
   },
   light: {
-    eyebrow: 'text-brand-dark/80',
-    eyebrowLine: 'bg-brand-dark/40',
-    title: 'text-brand-dark',
-    description: 'text-brand-dark/70',
-  },
+  eyebrow: 'text-brand-dark/80',
+  eyebrowLine: 'bg-brand-dark/40',
+  title: 'text-brand-dark!',
+  description: 'text-brand-dark/70',
+},
 }
 
 /**

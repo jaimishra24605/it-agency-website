@@ -175,3 +175,32 @@ export interface TrustSectionContent {
   ctaLabel: string
   ctaHref: string
 }
+
+export interface FAQSectionContent {
+  eyebrow: string
+  title: string
+  description: string
+}
+
+export interface CTASectionContent {
+  heading: string
+  description: string
+  buttonLabel: string
+  buttonHref: string
+}
+
+export interface FooterLink {
+  label: string
+  href: string
+  external?: boolean
+}
+
+export interface FooterColumn {
+  title: string
+  links: FooterLink[]
+}
+
+export interface FooterContent {
+  columns: FooterColumn[]
+  legalNote: string
+}
