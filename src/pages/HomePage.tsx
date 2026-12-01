@@ -1,3 +1,4 @@
+import { useFaqs, usePackages, useServices, useSite } from '@/hooks/useCms'
 import AboutSection from '@/components/AboutSection'
 import CTASection from '@/components/CTASection'
 import FAQSection from '@/components/FAQSection'
@@ -7,12 +8,10 @@ import ProcessSection from '@/components/ProcessSection'
 import ServicesSection from '@/components/ServicesSection'
 import TrustSection from '@/components/TrustSection'
 import { aboutSectionContent } from '@/data/about'
-import { ctaSectionContent } from '@/data/cta'
-import { faqs, faqSectionContent } from '@/data/faq'
-import { heroContent } from '@/data/hero'
-import { pricingPackages, pricingSectionContent } from '@/data/pricing'
+import { faqSectionContent } from '@/data/faq'
+import { pricingSectionContent } from '@/data/pricing'
 import { processSectionContent } from '@/data/process'
-import { services, servicesSectionContent } from '@/data/services'
+import { servicesSectionContent } from '@/data/services'
 import { trustSectionContent } from '@/data/trust'
 
 /**
@@ -27,19 +26,23 @@ import { trustSectionContent } from '@/data/trust'
  * Phase 10: FAQ & CTA sections appended.
  */
 export default function HomePage() {
+  const services = useServices()
+  const packages = usePackages()
+  const faqs = useFaqs()
+  const { hero, cta } = useSite()
   return (
     <div className="flex flex-col">
-      <HeroSection content={heroContent} />
-      <ServicesSection content={servicesSectionContent} services={services} />
+      <HeroSection content={hero} />
+      <ServicesSection content={servicesSectionContent} state={services} />
       <AboutSection content={aboutSectionContent} />
       <ProcessSection content={processSectionContent} />
       <PricingSection
         content={pricingSectionContent}
-        packages={pricingPackages}
+        state={packages}
       />
       <TrustSection content={trustSectionContent} />
-      <FAQSection content={faqSectionContent} faqs={faqs} />
-      <CTASection content={ctaSectionContent} />
+      <FAQSection content={faqSectionContent} faqs={faqs.data ?? []} state={faqs} />
+      <CTASection content={cta} />
     </div>
   )
 }

@@ -1,21 +1,21 @@
+import { useMemo } from 'react'
 import type { ReactNode } from 'react'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import { footerContent } from '@/data/footer'
+import { getFooterContent } from '@/data/footer'
+import { useServices, useSite } from '@/hooks/useCms'
 
-interface RootLayoutProps {
-  children: ReactNode
-}
+export default function RootLayout({ children }: { children: ReactNode }) {
+  const services = useServices()
+  const site = useSite()
+  const footer = useMemo(() => getFooterContent(services.data ?? [], site.nav, site.contactEmail, site.header), [services.data, site])
 
-/**
- * RootLayout — wraps every page with global Header and Footer.
- */
-export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <div className="flex min-h-svh flex-col">
       <Header />
       <main className="flex-1">{children}</main>
-      <Footer content={footerContent} />
+      <Footer content={footer}
+        aboutDescription={site.aboutDescription} />
     </div>
   )
 }

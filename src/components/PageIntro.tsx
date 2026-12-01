@@ -33,9 +33,6 @@ export default function PageIntro({
     document.title = `${title} | ${brand.name}`
     if (descriptionTag) descriptionTag.content = description
 
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    headingRef.current?.focus({ preventScroll: true })
-
     return () => {
       document.title = previousTitle
       if (descriptionTag && previousDescription !== undefined) {
@@ -43,6 +40,11 @@ export default function PageIntro({
       }
     }
   }, [title, description, pathname])
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    headingRef.current?.focus({ preventScroll: true })
+  }, [pathname])
 
   if (headline) {
     return (

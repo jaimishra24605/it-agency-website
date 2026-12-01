@@ -5,6 +5,7 @@ import type { FooterContent } from '@/types'
 
 interface FooterProps {
   content: FooterContent
+  aboutDescription: string
 }
 
 /**
@@ -13,7 +14,7 @@ interface FooterProps {
  * Uses centralized brand values from `src/lib/brand.ts`, muted links,
  * and a bottom copyright divider within the 1280px container.
  */
-export default function Footer({ content }: FooterProps) {
+export default function Footer({ content, aboutDescription }: FooterProps) {
   return (
     <footer className="border-t border-brand-border bg-brand-bg text-brand-text">
       <Container className="py-14 md:py-16">
@@ -32,7 +33,7 @@ export default function Footer({ content }: FooterProps) {
             </p>
 
             <p className="max-w-xs text-sm leading-relaxed text-brand-muted">
-              {brand.description}
+              {aboutDescription}
             </p>
           </div>
 
@@ -45,7 +46,7 @@ export default function Footer({ content }: FooterProps) {
 
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.href}>
                     {link.external ? (
                       <a
                         href={link.href}

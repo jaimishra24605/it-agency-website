@@ -1,11 +1,13 @@
 import PricingCard from '@/components/PricingCard'
 import Section from '@/components/Section'
 import SectionHeading from '@/components/SectionHeading'
+import CmsStatus from '@/components/CmsStatus'
+import type { CmsState } from '@/hooks/useCms'
 import type { PricingPackage, PricingSectionContent } from '@/types'
 
 interface PricingSectionProps {
   content: PricingSectionContent
-  packages: PricingPackage[]
+  state: CmsState<PricingPackage[]> & { retry: () => void }
 }
 
 /**
@@ -15,8 +17,9 @@ interface PricingSectionProps {
  */
 export default function PricingSection({
   content,
-  packages,
+  state,
 }: PricingSectionProps) {
+  const packages = state.data ?? []
   return (
     <Section
       id="pricing"
@@ -36,6 +39,8 @@ export default function PricingSection({
 
       {/* ── Three Pricing Category Cards ────────────────────── */}
       <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <CmsStatus state={state} label="pricing packages" empty={!packages.length ? 'No pricing packages are currently listed.' : undefined}
+          className={state.data === undefined ? 'col-span-full min-h-80' : 'col-span-full'} />
         {packages.map((pkg) => (
           <PricingCard key={pkg.id} pkg={pkg} />
         ))}

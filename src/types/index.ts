@@ -11,7 +11,7 @@ export interface Service {
   title: string
   excerpt: string
   icon: string
-  category: ServiceCategory
+  category: string
 }
 
 export interface ServiceDetails {
@@ -25,14 +25,6 @@ export interface ServiceDetails {
 export interface DetailedService extends Service {
   details: ServiceDetails
 }
-
-export type ServiceCategory =
-  | 'website-development'
-  | 'digital-marketing'
-  | 'seo-services'
-  | 'ai-automation'
-  | 'graphic-design-branding'
-  | 'software-it-solutions'
 
 export interface Project {
   id: number
@@ -59,8 +51,33 @@ export interface BlogPost {
 }
 
 export type BlogContentBlock =
-  | { type: 'heading' | 'paragraph'; text: string }
-  | { type: 'list'; items: string[] }
+  | { type: 'text'; text: string }
+  | { type: 'element'; tag: BlogTag; children: BlogContentBlock[] }
+  | { type: 'link'; href: string; children: BlogContentBlock[] }
+  | { type: 'image'; src: string; alt: string; width?: number; height?: number }
+
+type BlogTag = 'p' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'ul' | 'ol' | 'li' | 'blockquote'
+  | 'pre' | 'code' | 'strong' | 'em' | 'br' | 'hr' | 'figure' | 'figcaption'
+
+export interface SiteSettings {
+  aboutDescription?: string
+  contactEmail?: string
+  navServices?: string
+  navAbout?: string
+  navPricing?: string
+  navBlog?: string
+  navContact?: string
+  headerLabel?: string
+  headerHref?: string
+  heroPrimaryLabel?: string
+  heroPrimaryHref?: string
+  heroSecondaryLabel?: string
+  heroSecondaryHref?: string
+  homeCtaHeading?: string
+  homeCtaDescription?: string
+  homeCtaLabel?: string
+  homeCtaHref?: string
+}
 
 export interface Testimonial {
   id: number

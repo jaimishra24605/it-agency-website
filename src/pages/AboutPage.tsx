@@ -5,12 +5,13 @@ import StudioArtwork from '@/components/StudioArtwork'
 import { aboutMission, aboutSectionContent } from '@/data/about'
 import { processSectionContent } from '@/data/process'
 import { trustSectionContent } from '@/data/trust'
-import { brand } from '@/lib/brand'
+import { useSite } from '@/hooks/useCms'
 
 export default function AboutPage() {
+  const { aboutDescription } = useSite()
   return (
     <div className="studio-page studio-about">
-      <PageIntro title="About" description={brand.description} headline={<>Inside the <em>studio.</em></>}
+      <PageIntro title="About" description={aboutDescription} headline={<>Inside the <em>studio.</em></>}
         visual={<StudioArtwork shape="weave" />}>
         <Button to="/services" variant="outline">Explore our capabilities</Button>
       </PageIntro>

@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import Container from '@/components/Container'
 import MobileMenu from '@/components/MobileMenu'
 import ServicesMegaMenu from '@/components/ServicesMegaMenu'
-import { headerCta, primaryNavItems } from '@/data/navigation'
+import { useSite } from '@/hooks/useCms'
 import { brand } from '@/lib/brand'
 
 const CLOSE_DELAY_MS = 140
@@ -15,6 +15,7 @@ const CLOSE_DELAY_MS = 140
  * Mobile drawer navigation will be added in Phase 04.
  */
 export default function Header() {
+  const { nav: primaryNavItems, header: headerCta } = useSite()
   const { pathname } = useLocation()
   const [isScrolled, setIsScrolled] = useState(false)
   const [openPath, setOpenPath] = useState<string | null>(null)

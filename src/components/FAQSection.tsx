@@ -1,3 +1,5 @@
+import CmsStatus from '@/components/CmsStatus'
+import type { CmsState } from '@/hooks/useCms'
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import Section from '@/components/Section'
@@ -7,12 +9,13 @@ import type { FAQ, FAQSectionContent } from '@/types'
 interface FAQSectionProps {
   content: FAQSectionContent
   faqs: FAQ[]
+  state?: CmsState<FAQ[]> & { retry: () => void }
 }
 
 /**
  * FAQSection — Minimal accessible accordion on primary dark surface (#080B15).
  */
-export default function FAQSection({ content, faqs }: FAQSectionProps) {
+export default function FAQSection({ content, faqs, state }: FAQSectionProps) {
   const [openId, setOpenId] = useState<number | null>(null)
 
   const toggleItem = (id: number) => {
@@ -38,6 +41,8 @@ export default function FAQSection({ content, faqs }: FAQSectionProps) {
         </div>
 
         <div className="divide-y divide-brand-border border-y border-brand-border lg:col-span-7">
+          {state && <CmsStatus state={state} label="FAQs" empty={!faqs.length ? 'No FAQs are currently listed.' : undefined}
+            className={state.data === undefined ? 'min-h-60 py-5' : 'py-5'} />}
           {faqs.map((item) => {
             const isOpen = openId === item.id
             const buttonId = `faq-trigger-${item.id}`

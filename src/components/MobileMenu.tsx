@@ -1,36 +1,22 @@
-import type { LucideIcon } from 'lucide-react'
 import {
   ArrowRight,
   ChevronDown,
-  Code2,
-  Cpu,
-  Globe,
   Layers,
-  Palette,
-  Search,
-  TrendingUp,
   X,
 } from 'lucide-react'
 import type { RefObject } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { headerCta, primaryNavItems } from '@/data/navigation'
-import { services } from '@/data/services'
+import { useServices, useSite } from '@/hooks/useCms'
+import { serviceIconMap } from '@/lib/serviceIcons'
+import { serviceHref } from '@/lib/cmsModel'
+import CmsStatus from '@/components/CmsStatus'
 import { brand } from '@/lib/brand'
 
 interface MobileMenuProps {
   isOpen: boolean
   onClose: () => void
   triggerRef: RefObject<HTMLButtonElement | null>
-}
-
-const serviceIconMap: Record<string, LucideIcon> = {
-  Globe,
-  TrendingUp,
-  Search,
-  Cpu,
-  Palette,
-  Code2,
 }
 
 /**
@@ -44,6 +30,8 @@ export default function MobileMenu({
   onClose,
   triggerRef,
 }: MobileMenuProps) {
+  const { nav: primaryNavItems, header: headerCta } = useSite()
+  const services = useServices()
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -199,12 +187,13 @@ export default function MobileMenu({
                       id="mobile-services-accordion"
                       className="flex flex-col gap-1 border-t border-brand-border/70 px-2 py-2.5"
                     >
-                      {services.map((service) => {
-                        const Icon = serviceIconMap[service.icon] ?? Layers
+                      <CmsStatus state={services} label="services" empty={!services.data?.length ? 'No services are currently listed.' : undefined} className="py-2" />
+                      {services.data?.map((service) => {
+                        const Icon = Object.hasOwn(serviceIconMap, service.icon) ? serviceIconMap[service.icon] : Layers
                         return (
                           <Link
                             key={service.id}
-                            to={`/services/${service.slug}`}
+                            to={serviceHref(service.slug)}
                             onClick={onClose}
                             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-brand-muted transition-colors duration-150 hover:bg-brand-surface hover:text-brand-accent"
                           >

@@ -47,9 +47,9 @@ export default function PricingCard({ pkg }: PricingCardProps) {
           className="mt-6 space-y-3 border-t border-brand-border/80 pt-6"
           aria-label={`${pkg.name} included scope`}
         >
-          {pkg.features.map((feature) => (
+          {pkg.features.map((feature, index) => (
             <li
-              key={feature}
+              key={index}
               className="flex items-start gap-2.5 text-sm leading-snug text-brand-text/90"
             >
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-accent/15 text-brand-accent">

@@ -1,6 +1,7 @@
 import { ArrowRight, Layers } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { serviceIconMap } from '@/lib/serviceIcons'
+import { serviceHref } from '@/lib/cmsModel'
 import type { Service } from '@/types'
 
 interface ServiceCardProps {
@@ -14,12 +15,12 @@ interface ServiceCardProps {
  * Uses dark surface tokens, subtle borders, blue accents, and lime hover states.
  */
 export default function ServiceCard({ service, index }: ServiceCardProps) {
-  const Icon = serviceIconMap[service.icon] ?? Layers
+  const Icon = Object.hasOwn(serviceIconMap, service.icon) ? serviceIconMap[service.icon] : Layers
   const serviceNumber = String(index + 1).padStart(2, '0')
 
   return (
     <Link
-      to={`/services/${service.slug}`}
+      to={serviceHref(service.slug)}
       className="group relative flex h-full flex-col justify-between rounded-2xl border border-brand-border bg-brand-bg/85 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand-accent/50 hover:bg-brand-bg hover:shadow-[0_18px_42px_color-mix(in_srgb,#D8FA82_8%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface sm:p-7"
     >
       <div>

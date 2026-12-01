@@ -2,8 +2,8 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import InquiryField from '@/components/InquiryField'
 import Button from '@/components/Button'
-import { services } from '@/data/services'
-import { pricingPackages } from '@/data/pricing'
+import CmsStatus from '@/components/CmsStatus'
+import { usePackages, useServices } from '@/hooks/useCms'
 import { submitInquiry } from '@/lib/api'
 import type { Inquiry, InquiryKind } from '@/types/inquiry'
 
@@ -25,6 +25,9 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
   const [pending, setPending] = useState(false)
   const isQuote = kind === 'quotation'
   const isCall = kind === 'consultation'
+  const services = useServices()
+  const pricingPackages = usePackages(isQuote)
+  const serviceOptions = services.data ?? []
   const messageName = { contact: 'message', quotation: 'description', consultation: 'topic' }[kind]
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -41,7 +44,7 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
       }
     }
     const selected = values.getAll('services').map(String)
-    if (isQuote && !selected.length) problems.services = 'Choose at least one service.'
+    if (isQuote && serviceOptions.length && !selected.length) problems.services = 'Choose at least one service.'
     if (isCall && value('date') && value('time') && value('date') + 'T' + value('time') <= currentMinute(value('timezone'))) {
       problems.date = 'Choose a future date and time in your selected timezone.'
     }
@@ -57,7 +60,7 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
     if (kind === 'quotation') {
       inquiry = { ...contact, kind, services: selected, package: value('package') || undefined, budget: value('budget') || undefined, timeline: value('timeline'), description: value('description') }
     } else if (kind === 'consultation') {
-      inquiry = { ...contact, kind, date: value('date'), time: value('time'), timezone: value('timezone'), topic: value('topic') }
+      inquiry = { ...contact, kind, date: value('date'), time: value('time'), timezone: value('timezone'), service: value('service') || undefined, topic: value('topic') }
     } else {
       inquiry = { ...contact, kind, service: value('service') || undefined, message: value('message') }
     }
@@ -85,15 +88,23 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
         </div>
       </fieldset>
       <fieldset><legend>{isQuote ? 'Project brief' : isCall ? 'Your preferred session' : 'Your message'}</legend>
-        {kind === 'contact' && <InquiryField name="service" label="Service" type="select">
-          <option value="">Choose a service</option>{services.map(s => <option key={s.slug} value={s.slug}>{s.title}</option>)}
-        </InquiryField>}
+        {!isQuote && <>
+          <CmsStatus state={services} label="service options" empty={!serviceOptions.length ? 'No services are currently listed.' : undefined}
+            className={services.data === undefined ? 'min-h-20' : undefined} />
+          {services.data && <InquiryField name="service" label="Service" type="select" initial={serviceOptions.find(s => s.slug === params.get('service'))?.slug || ''}>
+            <option value="">Choose a service</option>{serviceOptions.map(s => <option key={s.slug} value={s.slug}>{s.title}</option>)}
+          </InquiryField>}
+        </>}
         {isQuote && <>
-          <InquiryField name="package" label="Project category" type="select" initial={pricingPackages.find(p => p.slug === params.get('package'))?.slug || ''}>
-            <option value="">Choose a category</option>{pricingPackages.map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}
-          </InquiryField>
+          <CmsStatus state={pricingPackages} label="project categories" empty={!pricingPackages.data?.length ? 'No project categories are currently listed.' : undefined}
+            className={pricingPackages.data === undefined ? 'min-h-20' : undefined} />
+          {pricingPackages.data && <InquiryField name="package" label="Project category" type="select" initial={pricingPackages.data.find(p => p.slug === params.get('package'))?.slug || ''}>
+            <option value="">Choose a category</option>{pricingPackages.data.map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}
+          </InquiryField>}
           <fieldset className="service-choices" aria-describedby={errors.services ? 'services-error' : undefined}><legend>Selected services</legend>
-            {services.map(s => <label key={s.slug}><input type="checkbox" name="services" value={s.slug} defaultChecked={params.getAll('service').includes(s.slug)} />{s.title}</label>)}
+            <CmsStatus state={services} label="service options" empty={!serviceOptions.length ? 'No services are currently listed.' : undefined}
+            className={services.data === undefined ? 'min-h-20' : undefined} />
+            {serviceOptions.map(s => <label key={s.slug}><input type="checkbox" name="services" value={s.slug} defaultChecked={params.getAll('service').includes(s.slug)} />{s.title}</label>)}
           </fieldset>
           {errors.services && <small className="field-error" id="services-error">{errors.services}</small>}
           <div className="inquiry-grid">

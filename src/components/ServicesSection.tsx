@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import Section from '@/components/Section'
 import SectionHeading from '@/components/SectionHeading'
 import ServiceCard from '@/components/ServiceCard'
+import CmsStatus from '@/components/CmsStatus'
+import type { CmsState } from '@/hooks/useCms'
 import type { Service, ServicesSectionContent } from '@/types'
 
 interface ServicesSectionProps {
   content: ServicesSectionContent
-  services: Service[]
+  state: CmsState<Service[]> & { retry: () => void }
 }
 
 /**
@@ -18,8 +20,9 @@ interface ServicesSectionProps {
  */
 export default function ServicesSection({
   content,
-  services,
+  state,
 }: ServicesSectionProps) {
+  const services = state.data ?? []
   return (
     <Section
       id="services"
@@ -48,6 +51,8 @@ export default function ServicesSection({
 
       {/* ── Services Grid (3 desktop, 2 tablet, 1 mobile) ───── */}
       <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <CmsStatus state={state} label="services" empty={!services.length ? 'No services are currently listed.' : undefined}
+          className={state.data === undefined ? 'col-span-full min-h-[48rem] md:min-h-[39rem] lg:min-h-[30rem]' : 'col-span-full'} />
         {services.map((service, index) => (
           <ServiceCard key={service.id} service={service} index={index} />
         ))}

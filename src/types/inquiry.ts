@@ -9,7 +9,7 @@ interface InquiryContact {
 export type Inquiry = InquiryContact & (
   | { kind: 'contact'; service?: string; message: string }
   | { kind: 'quotation'; services: string[]; package?: string; description: string; budget?: string; timeline: string }
-  | { kind: 'consultation'; date: string; time: string; timezone: string; topic: string }
+  | { kind: 'consultation'; date: string; time: string; timezone: string; service?: string; topic: string }
 )
 
 export type InquiryKind = Inquiry['kind']

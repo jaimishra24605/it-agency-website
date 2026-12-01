@@ -1,17 +1,13 @@
-import type { LucideIcon } from 'lucide-react'
 import {
   ArrowRight,
-  Code2,
-  Cpu,
-  Globe,
   Layers,
-  Palette,
-  Search,
   Sparkles,
-  TrendingUp,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { services } from '@/data/services'
+import { useServices } from '@/hooks/useCms'
+import { serviceIconMap } from '@/lib/serviceIcons'
+import { serviceHref } from '@/lib/cmsModel'
+import CmsStatus from '@/components/CmsStatus'
 
 interface ServicesMegaMenuProps {
   isOpen: boolean
@@ -20,19 +16,10 @@ interface ServicesMegaMenuProps {
   onMouseLeave: () => void
 }
 
-const serviceIconMap: Record<string, LucideIcon> = {
-  Globe,
-  TrendingUp,
-  Search,
-  Cpu,
-  Palette,
-  Code2,
-}
-
 /**
  * ServicesMegaMenu — Desktop dropdown panel for the Services navigation item.
  *
- * Renders the 6 core agency services from `src/data/services.ts` alongside
+ * Renders published services alongside
  * a featured consultation & overview panel.
  */
 export default function ServicesMegaMenu({
@@ -41,6 +28,7 @@ export default function ServicesMegaMenu({
   onMouseEnter,
   onMouseLeave,
 }: ServicesMegaMenuProps) {
+  const services = useServices()
   if (!isOpen) return null
 
   return (
@@ -72,13 +60,14 @@ export default function ServicesMegaMenu({
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                {services.map((service) => {
-                  const Icon = serviceIconMap[service.icon] ?? Layers
+                <CmsStatus state={services} label="services" empty={!services.data?.length ? 'No services are currently listed.' : undefined} className="col-span-full py-3" />
+                {services.data?.map((service) => {
+                  const Icon = Object.hasOwn(serviceIconMap, service.icon) ? serviceIconMap[service.icon] : Layers
 
                   return (
                     <Link
                       key={service.id}
-                      to={`/services/${service.slug}`}
+                      to={serviceHref(service.slug)}
                       onClick={onClose}
                       className="group flex items-start gap-3.5 rounded-xl border border-transparent p-3 transition-all duration-150 hover:border-brand-border hover:bg-brand-bg/70"
                     >
