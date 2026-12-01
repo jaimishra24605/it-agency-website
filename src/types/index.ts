@@ -55,7 +55,12 @@ export interface BlogPost {
   author: string
   category: string
   readingTime: number
+  content: BlogContentBlock[]
 }
+
+export type BlogContentBlock =
+  | { type: 'heading' | 'paragraph'; text: string }
+  | { type: 'list'; items: string[] }
 
 export interface Testimonial {
   id: number

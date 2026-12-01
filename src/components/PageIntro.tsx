@@ -5,17 +5,23 @@ import Section from '@/components/Section'
 import SectionHeading from '@/components/SectionHeading'
 import { brand } from '@/lib/brand'
 
-interface ServicePageIntroProps {
+import '@/styles/studio.css'
+
+interface PageIntroProps {
   title: string
   description: string
+  headline?: ReactNode
+  visual?: ReactNode
   children?: ReactNode
 }
 
-export default function ServicePageIntro({
+export default function PageIntro({
   title,
   description,
+  headline,
+  visual,
   children,
-}: ServicePageIntroProps) {
+}: PageIntroProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const { pathname } = useLocation()
 
@@ -37,6 +43,22 @@ export default function ServicePageIntro({
       }
     }
   }, [title, description, pathname])
+
+  if (headline) {
+    return (
+      <Section as="div" spacing="none" className="studio-mast-wrap">
+        <header className="studio-mast">
+          <div>
+            <p className="studio-label">{title}</p>
+            <h1 ref={headingRef} tabIndex={-1}>{headline}</h1>
+            <p>{description}</p>
+            {children}
+          </div>
+          {visual}
+        </header>
+      </Section>
+    )
+  }
 
   return (
     <Section as="div" background="primary">

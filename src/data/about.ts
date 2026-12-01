@@ -7,6 +7,9 @@
 import { brand } from '@/lib/brand'
 import type { AboutSectionContent } from '@/types'
 
+export const aboutMission =
+  'Our mission is to help founders and growing businesses build dependable digital products that serve their customers and are easy for their teams to maintain.'
+
 export const aboutSectionContent: AboutSectionContent = {
   eyebrow: '02 / ABOUT DIGIVORA',
   title: `${brand.tagline} Built on clarity and craft.`,

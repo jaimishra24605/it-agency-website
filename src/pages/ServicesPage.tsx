@@ -1,14 +1,14 @@
 import CTASection from '@/components/CTASection'
 import Section from '@/components/Section'
 import ServiceCard from '@/components/ServiceCard'
-import ServicePageIntro from '@/components/ServicePageIntro'
+import PageIntro from '@/components/PageIntro'
 import { headerCta } from '@/data/navigation'
 import { services } from '@/data/services'
 
 export default function ServicesPage() {
   return (
     <>
-      <ServicePageIntro
+      <PageIntro
         title="Services"
         description="Explore web development, digital marketing, SEO, AI automation, branding, and software services for your business."
       />

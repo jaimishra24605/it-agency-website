@@ -15,6 +15,14 @@ export const pricingSectionContent: PricingSectionContent = {
   note: 'All engagements begin with a free discovery call and a written scope proposal before any commitment.',
 }
 
+export const pricingPageContent: PricingSectionContent = {
+  ...pricingSectionContent,
+  eyebrow: 'Project categories',
+  description:
+    'Each category is a starting point for a custom quote based on your goals, deliverables, and technical requirements.',
+  note: 'Your written proposal sets out deliverables, exclusions, and the project timeline. We agree on the payment schedule and what is due at each milestone before work begins.',
+}
+
 export const pricingPackages: PricingPackage[] = [
   {
     id: 1,

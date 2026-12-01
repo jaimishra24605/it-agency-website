@@ -5,7 +5,7 @@ import CTASection from '@/components/CTASection'
 import FAQSection from '@/components/FAQSection'
 import Section from '@/components/Section'
 import SectionHeading from '@/components/SectionHeading'
-import ServicePageIntro from '@/components/ServicePageIntro'
+import PageIntro from '@/components/PageIntro'
 import { headerCta } from '@/data/navigation'
 import { services } from '@/data/services'
 
@@ -21,7 +21,7 @@ export default function ServiceDetailPage() {
 
   if (!service) {
     return (
-      <ServicePageIntro
+      <PageIntro
         title="Service not found"
         description="This service is unavailable. Browse the services currently offered."
       >
@@ -29,7 +29,7 @@ export default function ServiceDetailPage() {
           <ArrowLeft size={16} aria-hidden="true" />
           View all services
         </Button>
-      </ServicePageIntro>
+      </PageIntro>
     )
   }
 
@@ -42,12 +42,12 @@ export default function ServiceDetailPage() {
 
   return (
     <>
-      <ServicePageIntro title={service.title} description={overview}>
+      <PageIntro title={service.title} description={overview}>
         <Button to="/services" variant="outline">
           <ArrowLeft size={16} aria-hidden="true" />
           All services
         </Button>
-      </ServicePageIntro>
+      </PageIntro>
 
       <Section background="secondary" topDivider aria-label="Deliverables and benefits">
         <div className="grid gap-6 md:grid-cols-2">
