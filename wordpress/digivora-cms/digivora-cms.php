@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Digivora CMS
  * Description: Editorial content types and REST fields for the Digivora frontend.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.4
  * Requires PHP: 8.2
  */
@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/site-settings.php';
+require_once __DIR__ . '/inquiries.php';
 
 function content_types(): array {
 	return [

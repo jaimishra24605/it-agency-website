@@ -1,8 +1,61 @@
-import { list, mapFaq, mapPackage, mapPost, mapService, mapSettings, published, validSlug } from './cmsModel'
+import { list, mapFaq, mapPackage, mapPost, mapService, mapSettings, object, published, validSlug } from './cmsModel'
 import type { Inquiry } from '@/types/inquiry'
 
-export async function submitInquiry(_inquiry: Inquiry) {
-  return { status: 'unavailable' as const, message: 'Online submission is unavailable. Your request has not been sent or stored.' }
+type InquiryResult =
+  | { ok: true; reference: string }
+  | { ok: false; message: string; field?: string }
+
+const inquiryFields = new Set([
+  'name', 'email', 'phone', 'company', 'service', 'services', 'package', 'consent',
+  'message', 'description', 'budget', 'timeline', 'date', 'time', 'timezone', 'topic',
+])
+
+export async function submitInquiry(inquiry: Inquiry, key: string, website: string): Promise<InquiryResult> {
+  const signal = AbortSignal.timeout(12000)
+  try {
+    const response = await fetch(apiBase() + '/digivora/v1/inquiries', {
+      method: 'POST',
+      signal,
+      cache: 'no-store',
+      credentials: 'omit',
+      redirect: 'error',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'Idempotency-Key': key },
+      body: JSON.stringify({ ...inquiry, website }),
+    })
+    if (response.status === 429) {
+      const retryAfter = Number(response.headers.get('Retry-After'))
+      const wait = retryAfter > 0 ? ` about ${Math.ceil(retryAfter / 60)} min` : ' a few minutes'
+      return { ok: false, message: `Too many requests. Please wait${wait} and retry. Your entries are still here.` }
+    }
+
+    if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Invalid inquiry response')
+    const body = object(await response.json())
+    if ((response.status === 200 || response.status === 201) &&
+      typeof body.reference === 'string' && /^DV-[A-F0-9]{24}$/.test(body.reference)) {
+      return { ok: true, reference: body.reference }
+    }
+    if (response.status === 422 && body.code === 'digivora_inquiry_validation') {
+      const { field } = object(body.data)
+      if (typeof field === 'string' && inquiryFields.has(field) && typeof body.message === 'string') {
+        return { ok: false, field, message: body.message }
+      }
+      return { ok: false, message: 'Please review your details and try again.' }
+    }
+    if (response.status === 400 || response.status === 413 || response.status === 415) {
+      return { ok: false, message: 'The inquiry could not be accepted. Your entries are still here.' }
+    }
+    if (response.status === 409) {
+      return { ok: false, message: 'This attempt conflicts with an earlier submission. Review your details before submitting again.' }
+    }
+    if (response.status >= 500) {
+      return { ok: false, message: 'The inquiry service is temporarily unavailable. Your entries are still here. Please retry.' }
+    }
+    throw new Error('Invalid inquiry response')
+  } catch {
+    return { ok: false, message: signal.aborted
+      ? 'The inquiry service took too long to respond. Your entries are still here. Please retry.'
+      : 'We could not confirm your inquiry. Your entries are still here. Please retry.' }
+  }
 }
 
 function apiBase() {

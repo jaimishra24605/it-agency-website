@@ -6,13 +6,14 @@ interface FieldProps {
   required?: boolean
   type?: 'text' | 'email' | 'tel' | 'date' | 'time' | 'textarea' | 'select'
   autoComplete?: string
+  maxLength?: number
   initial?: string
   error?: string
   children?: ReactNode
 }
 
 export default function InquiryField({
-  name, label, required, type = 'text', autoComplete, initial, error, children,
+  name, label, required, type = 'text', autoComplete, maxLength, initial, error, children,
 }: FieldProps) {
   const inputProps = {
     name, id: name, required, autoComplete, defaultValue: initial,
@@ -24,7 +25,7 @@ export default function InquiryField({
       <label htmlFor={name}>{label}{!required && <small> (optional)</small>}</label>
       {type === 'textarea' ? <textarea {...inputProps} rows={4} maxLength={5000} />
         : type === 'select' ? <select {...inputProps}>{children}</select>
-        : <input {...inputProps} type={type} />}
+        : <input {...inputProps} type={type} maxLength={maxLength} />}
       {error && <small className="field-error" id={name + '-error'}>{error}</small>}
     </div>
   )

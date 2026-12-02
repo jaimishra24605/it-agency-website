@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import InquiryField from '@/components/InquiryField'
 import Button from '@/components/Button'
@@ -23,6 +23,8 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState('')
   const [pending, setPending] = useState(false)
+  const inFlight = useRef(false)
+  const lastAttempt = useRef<{ payload: string; key: string } | undefined>(undefined)
   const isQuote = kind === 'quotation'
   const isCall = kind === 'consultation'
   const services = useServices()
@@ -32,7 +34,7 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (pending) return
+    if (inFlight.current) return
     const form = event.currentTarget
     const values = new FormData(form)
     const value = (name: string) => String(values.get(name) ?? '').trim()
@@ -45,7 +47,8 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
     }
     const selected = values.getAll('services').map(String)
     if (isQuote && serviceOptions.length && !selected.length) problems.services = 'Choose at least one service.'
-    if (isCall && value('date') && value('time') && value('date') + 'T' + value('time') <= currentMinute(value('timezone'))) {
+    if (isCall && value('date') && value('time') && value('timezone')
+      && value('date') + 'T' + value('time') <= currentMinute(value('timezone'))) {
       problems.date = 'Choose a future date and time in your selected timezone.'
     }
     setErrors(problems)
@@ -64,41 +67,59 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
     } else {
       inquiry = { ...contact, kind, service: value('service') || undefined, message: value('message') }
     }
+    inFlight.current = true
     setPending(true)
-    setStatus('Checking submission availability…')
+    setStatus('Submitting your request…')
     try {
-      const result = await submitInquiry(inquiry)
-      setStatus(result.message)
+      const payload = JSON.stringify(inquiry)
+      if (lastAttempt.current?.payload !== payload) {
+        lastAttempt.current = { payload, key: crypto.randomUUID() }
+      }
+      const result = await submitInquiry(inquiry, lastAttempt.current.key, String(values.get('website') ?? ''))
+      if (!result.ok) {
+        if (result.field) setErrors({ [result.field]: result.message })
+        setStatus(result.field ? 'Please review the highlighted field. ' + result.message : result.message)
+        return
+      }
+      form.reset()
+      lastAttempt.current = undefined
+      const confirmation = isCall ? 'Consultation request received. We’ll follow up about availability.' : 'Inquiry received.'
+      setStatus(`${confirmation} Reference ${result.reference}.`)
     } catch {
-      setStatus('Submission is unavailable. Your entries are still on this page.')
+      setStatus('We could not submit your inquiry. Your entries are still here.')
     } finally {
+      inFlight.current = false
       setPending(false)
     }
   }
 
   return (
     <form className="inquiry-form" noValidate onSubmit={handleSubmit}>
-      <p className="inquiry-notice">Online submission opens when the inquiry service is connected. Entries currently stay on this page.</p>
-      <fieldset><legend>Your details</legend>
+      {isCall && <p className="inquiry-notice">Choose a preferred time and we’ll follow up about availability.</p>}
+      <div hidden>
+        <label htmlFor="inquiry-website">Leave this field empty</label>
+        <input id="inquiry-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+      <fieldset disabled={pending}><legend>Your details</legend>
         <div className="inquiry-grid">
-          <InquiryField name="name" label="Name" required autoComplete="name" error={errors.name} />
-          <InquiryField name="email" label="Email" type="email" required autoComplete="email" error={errors.email} />
-          <InquiryField name="phone" label="Phone" type="tel" autoComplete="tel" />
-          <InquiryField name="company" label="Company" autoComplete="organization" />
+          <InquiryField name="name" label="Name" required autoComplete="name" maxLength={120} error={errors.name} />
+          <InquiryField name="email" label="Email" type="email" required autoComplete="email" maxLength={254} error={errors.email} />
+          <InquiryField name="phone" label="Phone" type="tel" autoComplete="tel" maxLength={60} error={errors.phone} />
+          <InquiryField name="company" label="Company" autoComplete="organization" maxLength={160} error={errors.company} />
         </div>
       </fieldset>
-      <fieldset><legend>{isQuote ? 'Project brief' : isCall ? 'Your preferred session' : 'Your message'}</legend>
+      <fieldset disabled={pending}><legend>{isQuote ? 'Project brief' : isCall ? 'Your preferred session' : 'Your message'}</legend>
         {!isQuote && <>
           <CmsStatus state={services} label="service options" empty={!serviceOptions.length ? 'No services are currently listed.' : undefined}
             className={services.data === undefined ? 'min-h-20' : undefined} />
-          {services.data && <InquiryField name="service" label="Service" type="select" initial={serviceOptions.find(s => s.slug === params.get('service'))?.slug || ''}>
+          {services.data && <InquiryField name="service" label="Service" type="select" error={errors.service} initial={serviceOptions.find(s => s.slug === params.get('service'))?.slug || ''}>
             <option value="">Choose a service</option>{serviceOptions.map(s => <option key={s.slug} value={s.slug}>{s.title}</option>)}
           </InquiryField>}
         </>}
         {isQuote && <>
           <CmsStatus state={pricingPackages} label="project categories" empty={!pricingPackages.data?.length ? 'No project categories are currently listed.' : undefined}
             className={pricingPackages.data === undefined ? 'min-h-20' : undefined} />
-          {pricingPackages.data && <InquiryField name="package" label="Project category" type="select" initial={pricingPackages.data.find(p => p.slug === params.get('package'))?.slug || ''}>
+          {pricingPackages.data && <InquiryField name="package" label="Project category" type="select" error={errors.package} initial={pricingPackages.data.find(p => p.slug === params.get('package'))?.slug || ''}>
             <option value="">Choose a category</option>{pricingPackages.data.map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}
           </InquiryField>}
           <fieldset className="service-choices" aria-describedby={errors.services ? 'services-error' : undefined}><legend>Selected services</legend>
@@ -108,8 +129,8 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
           </fieldset>
           {errors.services && <small className="field-error" id="services-error">{errors.services}</small>}
           <div className="inquiry-grid">
-            <InquiryField name="budget" label="Budget range and currency" />
-            <InquiryField name="timeline" label="Expected timeline" required error={errors.timeline} />
+            <InquiryField name="budget" label="Budget range and currency" maxLength={160} error={errors.budget} />
+            <InquiryField name="timeline" label="Expected timeline" required maxLength={160} error={errors.timeline} />
           </div>
         </>}
         {isCall && <>
@@ -123,10 +144,10 @@ export default function InquiryForm({ kind, params }: { kind: InquiryKind; param
         </>}
         <InquiryField name={messageName} label={isQuote ? 'Project description' : isCall ? 'Discussion topic' : 'Message'} type="textarea" required error={errors[messageName]} />
       </fieldset>
-      <label className="inquiry-consent"><input type="checkbox" name="consent" required aria-invalid={!!errors.consent} aria-describedby={errors.consent ? 'consent-error' : undefined} />
+      <label className="inquiry-consent"><input type="checkbox" name="consent" required disabled={pending} aria-invalid={!!errors.consent} aria-describedby={errors.consent ? 'consent-error' : undefined} />
         I agree to the use of these details to respond to this inquiry.</label>
-      {errors.consent && <small id="consent-error" className="field-error">Consent is required to submit an inquiry.</small>}
-      <Button type="submit" disabled={pending}>{pending ? 'Checking…' : 'Submit request'}</Button>
+      {errors.consent && <small id="consent-error" className="field-error">{errors.consent}</small>}
+      <Button type="submit" disabled={pending}>{pending ? 'Submitting…' : 'Submit request'}</Button>
       <p role="status" aria-live="polite">{status}</p>
     </form>
   )

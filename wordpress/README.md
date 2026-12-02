@@ -56,8 +56,40 @@ WordPress is authoritative for services, pricing, FAQs and posts. Public collect
 
 ### Production
 
-Set `VITE_WP_API_URL` at build time to a same-origin path such as `/cms-api` or an HTTPS REST root such as `https://cms.digivora.com/wp-json`. The client appends `/wp/v2/…` or `/digivora/v1/site`. Allow the SPA fallback for React routes. Keep API requests outside that fallback and return the WordPress JSON and status codes.
+Set `VITE_WP_API_URL` at build time to a same-origin path such as `/cms-api` or an HTTPS REST root such as `https://cms.digivora.com/wp-json`. The client appends `/wp/v2/…`, `/digivora/v1/site`, or `/digivora/v1/inquiries`. Allow the SPA fallback for React routes. Keep API requests outside that fallback and return the WordPress JSON and status codes.
 
-For a same-origin reverse proxy, route only GET requests for the four public collections and the public settings endpoint. Forward the query and pagination headers, and strip authentication headers and cookies in both directions. For a cross-origin REST root, allow anonymous reads from the deployed frontend origin and expose `X-WP-TotalPages` and `X-WP-Total` to the browser. Use HTTPS for WordPress and published media, and configure cache revalidation so refreshes show updates and removals. Vite development proxy rules are local to the development server.
+For a same-origin reverse proxy, forward GET requests for the four public collections and public settings, plus POST for the exact submission route documented below. Forward approved read query parameters and pagination headers. Strip request cookies, authentication and method-override headers, and upstream `Set-Cookie` responses. For a cross-origin REST root, allow anonymous reads and inquiry submission from the deployed frontend origin and expose `X-WP-TotalPages` and `X-WP-Total` to the browser. Use HTTPS for WordPress and published media, and configure cache revalidation so refreshes show updates and removals. Vite development proxy rules are local to the development server.
 
-Keep credentials, administrative REST calls and application passwords out of frontend environment variables. Portfolio is managed in WordPress admin only. Inquiry submission remains disabled in Phase 16.
+Keep credentials, administrative REST calls and application passwords out of frontend environment variables. Portfolio is managed in WordPress admin only.
+
+## Inquiry submissions
+
+Update the entire installed Digivora CMS plugin directory with the repository version. The private inquiry post type uses the existing WordPress database. The Local Vite proxy uses the existing `.env.local` settings.
+
+| Entry point | Method and path |
+|---|---|
+| React through Vite | `POST /cms-api/digivora/v1/inquiries` |
+| WordPress | `POST /wp-json/digivora/v1/inquiries` |
+
+Send a JSON object with an `Idempotency-Key` header containing a random UUID v4. All kinds accept `name`, `email`, optional `phone` and `company`, and literal `consent: true`. The optional `website` honeypot must be empty when supplied.
+
+| Kind | Additional fields |
+|---|---|
+| `contact` | `message`, optional `service` slug |
+| `quotation` | `services` slug array, `description`, `timeline`, optional `package` slug and `budget` |
+| `consultation` | `date` (YYYY-MM-DD), `time` (HH:mm), `timezone` (IANA identifier), `topic`, optional `service` slug |
+
+A stored inquiry returns HTTP 201 and a JSON object containing `reference`. Retrying the same payload and key returns HTTP 200 and the existing reference. Reusing the key with changed details returns 409. Validation errors return 422 with the affected field in `data.field`. The API uses 400 for invalid envelopes, 413 for oversized bodies, 415 for unsupported media, 429 with `Retry-After` for rate limits, and 503 for temporary storage failures. React keeps the key in memory for retries of the same details while the form is open. Consultation records a preferred time for staff follow-up.
+
+### WordPress admin and data retention
+
+Open **Inquiries** with an account that has `manage_options`. Search by reference, name, email or submitted text. Filter by type and workflow status. Sort by reference, type, status or submission date. Open a reference to view the submitted fields, consent and timestamp. Update the status or private notes with **Save inquiry**. The statuses are New, Contacted, In Progress and Closed.
+
+Set a retention period for closed inquiries and their backups before production use. Review Closed inquiries periodically and use the list’s **Trash** action. Use **Delete Permanently** from Trash for an approved deletion request. Permanent deletion removes the submitted details, notes and retry marker. Close out copies in authorized exports and let backups expire under the chosen retention schedule.
+
+### Security and production configuration
+
+- The anonymous route accepts bounded JSON with an allowlisted schema, published CMS references and a future consultation time. The WordPress inquiry type has no public read or write routes. Admin changes use WordPress capabilities and nonces. Submitted text is sanitized and escaped in the dashboard.
+- WordPress enforces a 32 KiB body limit, an empty honeypot and 12 attempts per transport IP per 10-minute window. Repeat requests for saved keys can reuse the stored receipt. MySQL advisory locks serialize writes for the same key and rate bucket. Use a database connection that supports `GET_LOCK` and retains it through the write.
+- Forward the exact submission POST without query parameters. Enforce a body limit at the proxy as well, disable request and response body logging and WordPress query logging, and bypass caching on the submission route. For cross-origin access, include `Idempotency-Key` and `Content-Type` in preflight and expose `Retry-After`. Behind a reverse proxy, configure the web server to populate `REMOTE_ADDR` from trusted proxy infrastructure. The application ignores client-supplied IP headers.
+- Notifications are optional. Define `DIGIVORA_INQUIRY_NOTIFY` as `true` in the WordPress configuration to send a reference-only alert via `wp_mail` to the configured WordPress Administration Email Address. Verify delivery on the chosen host before relying on it. Stored inquiry receipts report persistence independently of email delivery.

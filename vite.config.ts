@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
 const publicCmsRoutes = /^\/cms-api\/(?:wp\/v2\/(?:services|pricing-packages|faqs|posts)|digivora\/v1\/site)$/
+const inquiryRoute = '/cms-api/digivora/v1/inquiries'
 const publicQueryKeys = new Set(['status', 'per_page', 'page', 'orderby', 'order', 'slug', '_fields', '_embed'])
 
 export default defineConfig(({ mode }) => {
@@ -22,9 +23,12 @@ export default defineConfig(({ mode }) => {
         name: 'digivora-public-cms',
         configureServer(server) {
           server.middlewares.use('/cms-api', (req, res, next) => {
-            const url = new URL('/cms-api' + req.url, 'http://localhost')
-            if (req.method !== 'GET' || !publicCmsRoutes.test(url.pathname)
-              || Array.from(url.searchParams.keys()).some((key) => !publicQueryKeys.has(key))) {
+            const path = '/cms-api' + req.url
+            const [pathname, query] = path.split(/\?(.*)/s)
+            const isRead = req.method === 'GET' && publicCmsRoutes.test(pathname)
+              && Array.from(new URLSearchParams(query).keys()).every((key) => publicQueryKeys.has(key))
+            const isSubmission = req.method === 'POST' && path === inquiryRoute
+            if (!isRead && !isSubmission) {
               res.writeHead(404).end()
               return
             }
